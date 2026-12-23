@@ -1,0 +1,3 @@
+'use strict';
+const query=document.querySelector('#tenant-query'),category=document.querySelector('#tenant-category');
+if(query&&category){const cards=[...document.querySelectorAll('[data-tenant]')];const count=document.querySelector('#results-count');function filter(){let n=0;const q=query.value.toLowerCase().trim(),c=category.value;for(const card of cards){const show=card.dataset.tenant.includes(q)&&(!c||card.dataset.category===c);card.hidden=!show;if(show)n++}count.textContent=n===0?'No tenants match your search.':n+' confirmed tenant'+(n===1?'':'s')}query.addEventListener('input',filter);category.addEventListener('change',filter);filter()}
